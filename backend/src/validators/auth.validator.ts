@@ -22,5 +22,16 @@ export const registerSchema = z
   })
   .strict();
 
+  export const loginSchema = z
+  .object({
+    email: z.string().trim().toLowerCase().email(
+      "Please enter a valid email address"
+    ),
+    password: z.string().min(1, "Password is required"),
+  })
+  .strict();
+
+
 // TypeScript type generated from the Zod schema
 export type RegisterInput = z.infer<typeof registerSchema>;
+export type LoginInput = z.infer<typeof loginSchema>;
