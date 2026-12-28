@@ -9,6 +9,7 @@ import {
 import StatCard from "@/components/dashboard/StatCard";
 import ApplicationChart from "@/components/dashboard/ApplicationChart";
 import RecentApplications from "@/components/dashboard/RecentApplications";
+import UpcomingInterviews from "@/components/dashboard/UpcomingInterviews";
 
 const dashboardStats = [
   {
@@ -70,13 +71,24 @@ export default function DashboardPage() {
         ))}
       </div>
 
-      {/* Application Chart */}
-      <div className="mt-8">
-        <ApplicationChart />
+      
+      {/* Application Chart and Upcoming Interviews */}
+      <div className="mt-8 grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
+
+        {/* Application Chart */}
+        <div className="min-w-0">
+          <ApplicationChart />
+        </div>
+
+        {/* Upcoming Interviews */}
+        <div className="min-w-0">
+          <UpcomingInterviews />
+        </div>
+
       </div>
 
       {/* Recent Applications */}
-      <div className="mt-8">
+      <div className="mt-8 min-w-0">
         <RecentApplications />
       </div>
 
