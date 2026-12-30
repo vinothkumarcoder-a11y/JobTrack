@@ -4,6 +4,7 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 import authRoutes from "./routes/auth.routes";
 import jobApplicationRoutes from "./routes/jobApplication.routes";
+import applicationActivityRoutes from "./routes/applicationActivity.routes";
 
 const app = express();
 
@@ -31,5 +32,6 @@ app.get("/api/health", (req, res) => {
 // Authentication routes
 app.use("/api/auth", authRoutes);
 app.use("/api/applications", jobApplicationRoutes);
+app.use("/api/activities", applicationActivityRoutes);
 
 export default app;

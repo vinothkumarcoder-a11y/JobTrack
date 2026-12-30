@@ -3,6 +3,7 @@ import type { RequestHandler } from "express";
 import mongoose from "mongoose";
 
 import JobApplication from "../models/jobApplication.model";
+import ApplicationActivity from "../models/applicationActivity.model";
 import type {
   CreateJobApplicationInput,
   UpdateJobApplicationInput,
@@ -29,6 +30,13 @@ export const createJobApplication: RequestHandler = async (
     const application = await JobApplication.create({
       ...input,
       user: userId,
+    });
+
+    // Save initial application status in activity history
+    await ApplicationActivity.create({
+      user: userId,
+      application: application._id,
+      newStatus: application.status,
     });
 
     res.status(201).json({
@@ -163,6 +171,20 @@ export const updateJobApplication: RequestHandler = async (
 
     const input = req.body as UpdateJobApplicationInput;
 
+    // Find the existing application belonging to the logged-in user
+    const existingApplication = await JobApplication.findOne({
+      _id: id,
+      user: userId,
+    });
+
+    if (!existingApplication) {
+      return res.status(404).json({
+        success: false,
+        message: "Job application not found",
+      });
+    }
+
+    // Update application
     const application = await JobApplication.findOneAndUpdate(
       {
         _id: id,
@@ -178,11 +200,23 @@ export const updateJobApplication: RequestHandler = async (
     );
 
     if (!application) {
-      res.status(404).json({
+      return res.status(404).json({
         success: false,
         message: "Job application not found",
       });
-      return;
+    }
+
+    // Save activity only when status changes
+    if (
+      input.status &&
+      existingApplication.status !== input.status
+    ) {
+      await ApplicationActivity.create({
+        user: userId,
+        application: application._id,
+        previousStatus: existingApplication.status,
+        newStatus: application.status,
+      });
     }
 
     res.status(200).json({
