@@ -108,7 +108,7 @@ export const login: RequestHandler = async (req, res): Promise<void> => {
     res.cookie("jobtrack_token", token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
+      sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
       maxAge: 7 * 24 * 60 * 60 * 1000,
       path: "/",
     });
@@ -152,7 +152,7 @@ export const getMe: RequestHandler = async (req, res): Promise<void> => {
       res.clearCookie("jobtrack_token", {
         httpOnly: true,
         secure: process.env.NODE_ENV === "production",
-        sameSite: "lax",
+        sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
         path: "/",
       });
 
@@ -187,7 +187,7 @@ export const logout: RequestHandler = (_req, res): void => {
   res.clearCookie("jobtrack_token", {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
+    sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
     path: "/",
   });
 
