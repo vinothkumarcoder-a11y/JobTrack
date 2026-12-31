@@ -54,7 +54,7 @@ export default function ApplicationsPage() {
 
   // FETCH WHEN PAGE LOADS
   useEffect(() => {
-    fetchApplications();
+    void Promise.resolve().then(fetchApplications);
   }, [fetchApplications]);
 
   const editingApplication = applications.find(

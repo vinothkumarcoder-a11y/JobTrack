@@ -16,7 +16,7 @@ export default function Header() {
               </h2>
 
               <p className="hidden text-sm text-gray-500 sm:block">
-                  Welcome back! Here's your job search overview.
+                  Welcome back! Here&apos;s your job search overview.
               </p>
           </div>
 
